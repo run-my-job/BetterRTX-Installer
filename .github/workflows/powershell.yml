@@ -9,14 +9,7 @@
 
 name: PSScriptAnalyzer
 
-on:
-  push:
-    branches: [ "main" , "prerelease"]
-  pull_request:
-    branches: [ "main" , "prerelease"]
-  schedule:
-    - cron: '00 5 * * 5'
-
+on: push
 permissions:
   contents: read
 
@@ -27,12 +20,13 @@ jobs:
       security-events: write # for github/codeql-action/upload-sarif to upload SARIF results
       actions: read # only required for a private repository by github/codeql-action/upload-sarif to get the Action run status
     name: PSScriptAnalyzer
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v3
 
       - name: Run PSScriptAnalyzer
-        uses: microsoft/psscriptanalyzer-action@6b2948b1944407914a58661c49941824d149734f
+        uses: 
+          microsoft/psscriptanalyzer-action@6b2948b1944407914a58661c49941824d149734f
         with:
           # Check https://github.com/microsoft/action-psscriptanalyzer for more info about the options.
           # The below set up runs PSScriptAnalyzer to your entire repository and runs some basic security rules.

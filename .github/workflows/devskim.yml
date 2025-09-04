@@ -5,18 +5,11 @@
 
 name: DevSkim
 
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-  schedule:
-    - cron: '00 05 * * 4'
-
+on: push
 jobs:
   lint:
     name: DevSkim
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     permissions:
       actions: read
       contents: read
@@ -28,7 +21,7 @@ jobs:
       - name: Run DevSkim scanner
         uses: microsoft/DevSkim-Action@v1
         with:
-            ignore-globs: "hashinstaller.ps1"
+          ignore-globs: "hashinstaller.ps1"
 
       - name: Upload DevSkim scan results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@v2
